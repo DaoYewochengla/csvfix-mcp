@@ -32,6 +32,12 @@ Or from a clone:
 uv run --from . csvfix-mcp
 ```
 
+## Try it before installing
+
+[![csvfix-mcp MCP server](https://glama.ai/mcp/servers/DaoYewochengla/csvfix-mcp/badges/score.svg)](https://glama.ai/mcp/servers/DaoYewochengla/csvfix-mcp)
+
+The [Glama listing](https://glama.ai/mcp/servers/DaoYewochengla/csvfix-mcp) lets you browse the tools, check the server's quality score, and try it online with [MCP Inspector](https://glama.ai/mcp/inspector) before installing anything locally.
+
 ## Register in an MCP client
 
 **Claude Desktop / Claude Code / Cline / any stdio client** (`claude_desktop_config.json` or `mcp.json`):
