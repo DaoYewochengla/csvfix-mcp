@@ -28,7 +28,7 @@ Requires Python 3.9+ and [uv](https://docs.astral.sh/uv/).
 uvx --from git+https://github.com/DaoYewochengla/csvfix-mcp csvfix-mcp
 ```
 
-First run downloads pandas + numpy (~22 MB). On a slow link to PyPI, point uv at a mirror first:
+First run downloads pandas + numpy (~22 MB). On a slow link to PyPI, point uv at a mirror first — measured on the same machine: **PyPI direct >14 min (stalled), Tsinghua mirror 3.3 s**:
 
 ```bash
 # China mirror, then the same command

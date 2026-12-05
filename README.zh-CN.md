@@ -27,7 +27,7 @@
 uvx --from git+https://github.com/DaoYewochengla/csvfix-mcp csvfix-mcp
 ```
 
-首次运行会下载 pandas + numpy（约 22 MB）。国内网络慢的话先换清华镜像：
+首次运行会下载 pandas + numpy（约 22 MB）。国内网络直连 PyPI 实测卡住 >14 分钟，换清华镜像 **3.3 秒**装完：
 
 ```bash
 export UV_DEFAULT_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple
