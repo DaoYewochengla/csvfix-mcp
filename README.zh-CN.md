@@ -27,6 +27,13 @@
 uvx --from git+https://github.com/DaoYewochengla/csvfix-mcp csvfix-mcp
 ```
 
+首次运行会下载 pandas + numpy（约 22 MB）。国内网络慢的话先换清华镜像：
+
+```bash
+export UV_DEFAULT_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple
+uvx --from git+https://github.com/DaoYewochengla/csvfix-mcp csvfix-mcp
+```
+
 ## 接入 MCP 客户端
 
 Claude Desktop / Claude Code / Cline 等任意 stdio 客户端（`claude_desktop_config.json` 或 `mcp.json`）：
