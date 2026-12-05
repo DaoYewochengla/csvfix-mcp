@@ -1,5 +1,7 @@
 # csvfix-mcp
 
+English | [中文](README.zh-CN.md)
+
 An MCP (Model Context Protocol) server that **profiles and cleans messy CSV/Excel files** — the kind you get from ERP exports, WeChat/Excel handoffs and government portals.
 
 Built for the failure modes that actually break real spreadsheets:
