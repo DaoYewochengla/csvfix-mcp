@@ -20,6 +20,15 @@ Built for the failure modes that actually break real spreadsheets:
 
 Read-only probing is separate from mutation: `profile_table` tells you what is wrong, `clean_table` fixes it, `merge_tables` combines files.
 
+## Need it done for you?
+
+The tool is free. If you would rather not touch the file, I do it for you:
+
+- Open an issue titled `[clean] <filename>` (no account beyond GitHub, nothing to install).
+- I reply with a quote, then return the cleaned file + `report.json` (what changed, what to watch out for) within 24h.
+- $5 one file (≤50MB) · $12 file + one revision · $25 five files
+- **Pay in USDC** (Base / Polygon / Arbitrum) to `0xE7f68f3548b7f63247A62b49Ae1e3c3BAc0b6d77` — no invoice, no signup, no KYC.
+
 ## Install
 
 Requires Python 3.9+ and [uv](https://docs.astral.sh/uv/).
