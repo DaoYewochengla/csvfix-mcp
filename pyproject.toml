@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "csvfix-mcp"
+version = "0.1.0"
+description = "MCP server for fixing messy CSVs: GBK/GB18030 encodings, title rows, merged headers, currency text, lost leading zeros, scientific notation."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["mcp", "csv", "excel", "gbk", "encoding", "data-cleaning"]
+dependencies = [
+  "pandas>=1.5",
+  "openpyxl>=3.1",
+]
+
+[project.scripts]
+csvfix-mcp = "csvfix_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/csvfix_mcp"]
