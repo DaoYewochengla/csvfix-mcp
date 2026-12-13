@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "csvfix-mcp"
-version = "0.1.0"
+version = "0.2.0"
 description = "MCP server for fixing messy CSVs: GBK/GB18030 encodings, title rows, merged headers, currency text, lost leading zeros, scientific notation."
 readme = "README.md"
 requires-python = ">=3.9"
