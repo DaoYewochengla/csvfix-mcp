@@ -31,7 +31,13 @@ The tool is free. If you would rather not touch the file, I do it for you:
 
 ## Install
 
-Requires Python 3.9+ and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.9+ and [uv](https://docs.astral.sh/uv/). Fastest path — versioned wheel, no clone:
+
+```bash
+uvx --from https://github.com/DaoYewochengla/csvfix-mcp/releases/download/v0.2.0/csvfix_mcp-0.2.0-py3-none-any.whl csvfix-mcp
+```
+
+Or straight from git:
 
 ```bash
 uvx --from git+https://github.com/DaoYewochengla/csvfix-mcp csvfix-mcp
@@ -66,7 +72,7 @@ The [Glama listing](https://glama.ai/mcp/servers/DaoYewochengla/csvfix-mcp) lets
   "mcpServers": {
     "csvfix": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/DaoYewochengla/csvfix-mcp", "csvfix-mcp"]
+      "args": ["--from", "https://github.com/DaoYewochengla/csvfix-mcp/releases/download/v0.2.0/csvfix_mcp-0.2.0-py3-none-any.whl", "csvfix-mcp"]
     }
   }
 }
@@ -122,6 +128,14 @@ Writes a tidy copy plus a `*.report.json` audit trail.
 ```
 
 `format: "csv"` writes UTF-8 **with BOM**, so double-clicking the file in Excel shows Chinese correctly instead of mojibake.
+
+Verified example — a UTF-8 file whose Chinese was mangled when a GBK file got decoded as latin-1 (`ÐÕÃû,½ð¶î,±¸×¢`):
+
+```json
+{"rows_in": 3, "rows_out": 2, "columns": 3, "column_names": ["姓名", "金额", "备注"]}
+```
+
+Headers *and* cells are repaired; text that is not mojibake is left untouched (CJK-ratio guard, covered by `tests/`).
 
 ### `merge_tables`
 Aligns columns by name across files with different encodings and column orders, then optionally de-duplicates on a key.
