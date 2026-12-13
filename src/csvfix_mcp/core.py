@@ -14,6 +14,32 @@ import pandas as pd
 ENCODINGS = ("utf-8-sig", "utf-8", "gb18030", "gbk", "big5", "latin-1")
 CURRENCY = "￥$€£¥\u00a0\u3000　" + " \t"
 MOJIBAKE = ("锟斤拷", "Ã¤", "Ã©", "ï¿½", "______")
+CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
+
+
+def repair_mojibake(s):
+    """Reverse CJK text once decoded with latin-1/cp1252 (姓名 -> ÐÕÃû)."""
+    if not isinstance(s, str) or not s:
+        return s
+    if CJK_RE.search(s):
+        return s  # already contains CJK
+    if not any("\u0080" <= c <= "\u00ff" for c in s):
+        return s  # pure ASCII
+    for src in ("latin-1", "cp1252"):
+        try:
+            b = s.encode(src)
+        except (UnicodeEncodeError, UnicodeError):
+            continue
+        for dst in ("gb18030", "big5", "utf-8"):
+            try:
+                t = b.decode(dst)
+            except (UnicodeDecodeError, UnicodeError):
+                continue
+            cjk = len(CJK_RE.findall(t))
+            alpha = sum(1 for c in t if c.isalpha() or c.isdigit())
+            if cjk >= 1 and cjk / max(1, alpha) >= 0.6:
+                return t
+    return s
 
 KEEP_TEXT = re.compile(
     r"电话|手机|phone|mobile|tel|邮编|zip|postal|身份证|id|编号|code|账号|卡号|card",
@@ -183,7 +209,7 @@ def clean_frame(raw, dedupe=True):
         return df, stats
 
     h = find_header(df)
-    header = [str(v).strip() for v in df.iloc[h]]
+    header = [repair_mojibake(str(v).strip()) for v in df.iloc[h]]
     body = df.iloc[h + 1:].reset_index(drop=True)
 
     keep = [c for c in body.columns if str(header[c]) not in ("", "nan", "None")
@@ -202,7 +228,19 @@ def clean_frame(raw, dedupe=True):
     if len(body):
         body = body[~body.apply(_is_repeat, axis=1)]
 
-    body = body.map(lambda x: x.strip() if isinstance(x, str) else x)
+    fixed = [0]
+
+    def _fix(x):
+        if isinstance(x, str):
+            x0 = x.strip()
+            y = repair_mojibake(x0)
+            if y != x0:
+                fixed[0] += 1
+            return y
+        return x
+
+    body = body.map(_fix)
+    stats["moji_fixed"] = fixed[0]
     body = body.replace({"": None, "nan": None, "None": None, "-": None})
     body = body.dropna(how="all")
 
